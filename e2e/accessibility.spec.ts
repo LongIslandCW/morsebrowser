@@ -149,8 +149,13 @@ test('credits and help links match the published order and destinations', async 
   )
   await expect(items.nth(1).getByRole('link', { name: 'MPP FAQ (PDF)' })).toHaveAttribute(
     'href',
-    'https://b3f0678a-b887-4549-b533-44610d2e95c8.filesusr.com/ugd/61d10b_b803c00f9b4a444baf24cb45285db330.pdf'
+    'MPP-FAQ.pdf'
   )
+  const faqResponse = await page.request.get('/MPP-FAQ.pdf')
+  expect(faqResponse.ok()).toBeTruthy()
+  expect(faqResponse.headers()['content-type'] || '').toMatch(/pdf/i)
+  const faqBytes = await faqResponse.body()
+  expect(faqBytes.subarray(0, 5).toString()).toBe('%PDF-')
   await expect(items.nth(2).getByRole('link', { name: 'email the team' })).toHaveAttribute('href', 'mailto:AB5TN48@gmail.com')
   await expect(items.nth(3).getByRole('link', { name: 'SC Phillips' })).toHaveAttribute('href', 'https://morsecode.world/')
   await expect(items.nth(3).getByRole('link', { name: 'morse-pro' })).toHaveAttribute('href', 'https://github.com/scp93ch/morse-pro')
