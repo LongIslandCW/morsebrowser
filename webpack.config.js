@@ -62,6 +62,11 @@ module.exports = {
 
     }),
     */
+    new CopyPlugin({
+      patterns: [
+        { from: path.resolve(__dirname, 'src/assets/MPP-FAQ.pdf'), to: 'MPP-FAQ.pdf' }
+      ]
+    }),
     new MiniCssExtractPlugin({ filename: '[name].[contenthash].css' }),
     new ESLintPlugin()
   ],
