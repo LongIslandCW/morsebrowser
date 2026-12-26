@@ -29,12 +29,25 @@
             "filename": "POL_SR_STRAIGHT_23.json"
         },
         {
+            "display": "OL_NUMBERS 23wpm",
+            "filename": "POL_Random_OL_Num_23.json"
+        },
+        {
+            "display": "OL_NUMBERS 27wpm",
+            "filename": "POL_Random_OL_Num_27.json"
+        },
+        {
             "display": "PHRASES/WORDS 2X 23wpm",
             "filename": "POL_Random_2x_23.json"
         },
         {
             "display": "PHRASES/WORDS 2X 27wpm",
             "filename": "POL_Random_2x_27.json"
+        },
+
+        {
+            "display": "PHRASES/WORDS_OL 2X 27wpm",
+            "filename": "POL_OL_Random_2x_27.json"
         },
         {
             "display": "PHRASES/WORDS 2X 31wpm",
